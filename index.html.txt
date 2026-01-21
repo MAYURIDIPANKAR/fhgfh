@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mommies Bakery - Fresh Cakes, Cupcakes ₹40-₹50 | Tezpur, Assam</title>
+    <meta name="description" content="Mommies Bakery Tezpur - Fresh cakes, cupcakes ₹40-₹50 only! Birthday cakes, eggless options, custom orders. Fast delivery in Tezpur, Assam. Order now!">
+    
+    <!-- Fonts like Theobroma -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Overlock:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6; 
+            color: #333;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header { 
+            background: linear-gradient(135deg, #ff6b6b, #f7931e); 
+            color: white; 
+            padding: 1rem 0; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Overlock', cursive; font-size: 2rem; font-weight: 700; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; transition: opacity 0.3s; }
+        .nav-links a:hover { opacity: 0.8; }
+        .cta-button { 
+            background: white; 
+            color: #ff6b6b; 
+            padding: 12px 24px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: transform 0.3s;
+        }
+        .cta-button:hover { transform: translateY(-2px); }
+        
+        /* Hero */
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f8d7da" width="1200" height="600"/><text x="50%" y="50%" font-size="48" fill="%23dc3545" text-anchor="middle" dy=".3em">Your Bakery Hero Image Here</text></svg>'); 
+            background-size: cover; 
+            background-position: center; 
+            height: 70vh; 
+            display: flex; 
+            align-items: center; 
+            text-align: center; 
+            color: white;
+        }
+        .hero-content h1 { 
+            font-family: 'Overlock', cursive; 
+            font-size: clamp(2.5rem, 5vw, 4rem); 
+            margin-bottom: 1rem; 
+        }
+        .hero p { font-size: 1.3rem; margin-bottom: 2rem; }
+        .price-highlight { 
+            background: #ff6b6b; 
+            color: white; 
+            padding: 15px 30px; 
+            border-radius: 50px; 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            display: inline-block;
+        }
+        
+        /* Products Section */
+        .products { padding: 80px 0; background: #f8f9fa; }
+        .section-title { 
+            text-align: center; 
+            font-family: 'Overlock', cursive; 
+            font-size: 2.5rem; 
+            margin-bottom: 3rem; 
+            color: #2c3e50;
+        }
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 2rem; 
+        }
+        .product-card { 
+            background: white; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .product-image { 
+            height: 220px; 
+            background: #f0f0f0; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 0.9rem; 
+            color: #666;
+        }
+        .product-info { padding: 1.5rem; }
+        .product-price { 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            color: #ff6b6b; 
+            margin: 0.5rem 0;
+        }
+        .add-to-cart { 
+            width: 100%; 
+            background: linear-gradient(135deg, #ff6b6b, #f7931e); 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 10px; 
+            font-size: 1rem; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: transform 0.3s;
+        }
+        .add-to-cart:hover { transform: scale(1.02); }
+        
+        /* Features */
+        .features { padding: 80px 0; }
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 2rem; 
+            margin-top: 3rem;
+        }
+        .feature { text-align: center; padding: 2rem; }
+        .feature i { font-size: 3rem; color: #ff6b6b; margin-bottom: 1rem; }
+        
+        /* Contact */
+        .contact { padding: 80px 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .contact-info h3 { font-family: 'Overlock', cursive; font-size: 1.8rem; margin-bottom: 1rem; }
+        .contact-form { background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group input, .form-group textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: none; 
+            border-radius: 10px; 
+            font-size: 1rem;
+        }
+        .form-group textarea { height: 120px; resize: vertical; }
+        .submit-btn { 
+            background: #ff6b6b; 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            border-radius: 50px; 
+            font-size: 1.1rem; 
+            font-weight: 600; 
+            cursor: pointer; 
+            width: 100%;
+        }
+        
+        /* Footer */
+        footer { background: #2c3e50; color: white; padding: 40px 0 20px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; font-family: 'Overlock', cursive; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+        .social-links a { color: white; font-size: 1.5rem; transition: color 0.3s; }
+        .social-links a:hover { color: #ff6b6b; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2rem; }
+            .contact-content { grid-template-columns: 1fr; gap: 2rem; }
+            .product-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in-up { animation: fadeInUp 0.8s ease forwards; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🍰 Mommies Bakery</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#order" class="cta-button">Order Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container hero-content fade-in-up">
+            <h1>Fresh Bakery from Mommies' Kitchen</h1>
+            <p>Tezpur's favorite cakes & cupcakes made with ❤️</p>
+            <div class="price-highlight">Cupcakes just ₹40-₹50!</div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Our Specialties</h2>
+            <div class="product-grid">
+                <div class="product-card fade-in-up">
+                    <div class="product-image">🍫<br>Chocolate Cupcake<br>₹40</div>
+                    <div class="product-info">
+                        <h3>Chocolate Cupcake</h3>
+                        <div class="product-price">₹40</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in-up">
+                    <div class="product-image">🍓<br>Strawberry Cupcake<br>₹45</div>
+                    <div class="product-info">
+                        <h3>Strawberry Cupcake</h3>
+                        <div class="product-price">₹45</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in-up">
+                    <div class="product-image">🧁<br>Vanilla Cupcake<br>₹40</div>
+                    <div class="product-info">
+                        <h3>Vanilla Cupcake</h3>
+                        <div class="product-price">₹40</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in-up">
+                    <div class="product-image">🎂<br>Birthday Cake 1kg<br>₹650</div>
+                    <div class="product-info">
+                        <h3>Birthday Cake (1kg)</h3>
+                        <div class="product-price">₹650</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in-up">
+                    <div class="product-image">🥛<br>Eggless Cake<br>₹700</div>
+                    <div class="product-info">
+                        <h3>Eggless Chocolate Cake</h3>
+                        <div class="product-price">₹700</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in-up">
+                    <div class="product-image">🍰<br>Black Forest<br>₹600</div>
+                    <div class="product-info">
+                        <h3>Black Forest Cake</h3>
+                        <div class="product-price">₹600</div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Why Choose Mommies Bakery?</h2>
+            <div class="features-grid">
+                <div class="feature fade-in-up">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Fresh Daily</h3>
+                    <p>Baked fresh every morning with love</p>
+                </div>
+                <div class="feature fade-in-up">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>Tezpur wide delivery within 1 hour</p>
+                </div>
+                <div class="feature fade-in-up">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Eggless Options</h3>
+                    <p>100% vegetarian, eggless cakes available</p>
+                </div>
+                <div class="feature fade-in-up">
+                    <i class="fas fa-users"></i>
+                    <h3>Custom Orders</h3>
+                    <p>Birthdays, anniversaries, any occasion!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="fade-in-up">
+                    <h2 style="font-family: 'Overlock', cursive; font-size: 2.5rem; margin-bottom: 1rem;">Ready to Order?</h2>
+                    <h3>📍 Tezpur, Assam</h3>
+                    <p><i class="fas fa-phone"></i> +91 97070 XXXXX</p>
+                    <p><i class="fas fa-clock"></i> 8AM - 10PM Daily</p>
+                    <p><strong>Minimum Order: ₹200</strong></p>
+                </div>
+                <form class="contact-form fade-in-up">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Order Details (ex: 2 Chocolate + 1 Vanilla cupcakes)" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Delivery Address in Tezpur"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Place Order Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🍰 Mommies Bakery</h3>
+                    <p>Tezpur's most loved homemade bakery. Fresh cakes & cupcakes daily!</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Home</a></li>
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Menu</a></li>
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Order</a></li>
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #444; color: #ccc;">
+                <p>&copy; 2026 Mommies Bakery, Tezpur, Assam. Made with ❤️ for Tezpur families.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productName = this.parentElement.querySelector('h3').textContent;
+                const price = this.parentElement.querySelector('.product-price').textContent;
+                alert(`${productName} (${price}) added to cart! Call/WhatsApp to confirm order.`);
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your order has been received. We will call you within 10 minutes to confirm.');
+        });
+
+        // WhatsApp order button
+        const phone = '9170070XXXXX'; // Replace with your number
+        function openWhatsApp(product = '') {
+            const message = `Hi, I want to order ${product} from Mommies Bakery!`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
